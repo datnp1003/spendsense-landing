@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SpendSense Landing Page
 
-## Getting Started
+Landing page for SpendSense — AI-powered expense tracking via natural language chat.
 
-First, run the development server:
+Built with **Next.js 16**, **TailwindCSS 4**, and **Framer Motion**.
+
+## Features
+
+- 🌐 **i18n** — Vietnamese and English, auto-detect from browser
+- 🎨 **Glassmorphism design** — Dark theme, Amber/Emerald palette
+- ✨ **Animations** — Typewriter hero, scroll-reveal sections, tone transitions
+- 📱 **Responsive** — Mobile-first, 12-col grid on desktop
+- 🔍 **SEO optimized** — Sitemap, robots.txt, OpenGraph, JSON-LD structured data
+
+## Quick Start
 
 ```bash
+# Install dependencies
+npm install
+
+# Configure environment (optional — defaults work for local dev)
+cp .env.example .env.local
+
+# Run dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `NEXT_PUBLIC_SITE_URL` | `http://localhost:4013` | Canonical base URL |
+| `NEXT_PUBLIC_CHAT_URL` | `http://localhost:4012` | Web chat app URL (CTA buttons) |
+| `NEXT_PUBLIC_FOOTER_AUTHOR` | `datnp.com` | Footer attribution |
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+app/
+├── layout.tsx          # Root layout, fonts, JSON-LD
+├── [lang]/
+│   ├── layout.tsx      # i18n metadata (OG, alternates)
+│   └── page.tsx        # Page composition
+├── sitemap.ts          # Dynamic sitemap
+└── robots.ts           # robots.txt
+components/
+├── nav.tsx             # Sticky navbar with lang switch
+├── hero.tsx            # Typewriter hero section
+├── feature-grid.tsx    # 6 feature cards
+├── how-it-works.tsx    # 3-step process
+├── ai-tones.tsx        # 5-tone showcase with chat mockup
+├── dashboard-preview.tsx  # Dashboard mockup
+├── cta.tsx             # Bottom call-to-action
+└── footer.tsx          # Site footer
+lib/
+├── config.ts           # Public site config (env vars)
+└── i18n.ts             # Dictionary loader (vi + en)
+middleware.ts           # Locale detection & redirect
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## i18n
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Translation keys live in `lib/i18n.ts` as a flat dictionary per locale.
+Add a new key under both `vi` and `en`, then use `dict['your.key']` in components.
 
-## Deploy on Vercel
+Supported locales: `vi`, `en`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run build
+npm start -- --port 4013
+```
+
+Static export: all pages are SSG (generateStaticParams).
+
+## License
+
+MIT
